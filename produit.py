@@ -5,21 +5,21 @@ villes = donnees.charger()
 
 def afficher(villes):
     for v in villes:
-        print("-", v["nom"], v["pays"])
+        print("-", v["ville"], v["temperature"], "°C")
 
 
 def ajouter(villes):
     nom = input("nom de la ville:")
-    ville = api.chercher_ville(nom)
+    ville = api.chercher_meteo(nom)
     if ville:
         villes.append(ville)
         donnees.sauvegarder(villes)
-        print("ajoute :", ville["nom"])
+        print("ajoute :", ville["ville"])
 
 
 def chercher(villes, nom):
     for v in villes:
-        if v["nom"] == nom:
+        if v["ville"] == nom:
             return v
     return "ville introuvable"
 
