@@ -1,4 +1,4 @@
- donnees
+import donnees
 import api
 villes = donnees.charger()
 
@@ -17,8 +17,8 @@ def ajouter(villes):
         print("ajoute :", ville["nom"])
 
 
-def chercher(ville, nom):
-    for v in villea:
+def chercher(villes, nom):
+    for v in villes:
         if v["nom"] == nom:
             return v
     return "ville introuvable"
@@ -28,9 +28,9 @@ while True:
     print("\n1) afficher    2) ajouter   3)chercher  4)quitter")
     choix = input(">")
     if choix == "1":
-        afficher(ville)
+        afficher(villes)
     elif choix == "2":
-        ajouter(ville):
+        ajouter(villes)
     elif choix == "3":
         nom = input("nom:")
         print(chercher(villes, nom))
